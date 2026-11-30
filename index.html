@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manech Blossier — Musée &amp; Galerie</title>
+  <meta name="description" content="Manech Blossier : entrez dans le musée 3D de ses projets web et mobiles, ou dans la galerie de ses dessins et peintures.">
+  <meta name="theme-color" content="#1E1512">
+  <meta property="og:title" content="Manech Blossier — Musée & Galerie">
+  <meta property="og:description" content="Deux portes : le musée 3D des projets, la galerie des dessins et peintures.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="portail.css">
+  <script type="module" src="portail.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="top__name">Manech Blossier</p>
+    <button class="top__lang" type="button" data-lang-toggle lang="en" aria-label="English version">EN</button>
+  </header>
+
+  <main class="diptych">
+    <!-- Porte 1 : le musée 3D -->
+    <a class="door door--musee" href="https://musee.manech.fun/" aria-labelledby="musee-title musee-cta">
+      <div class="door__art" aria-hidden="true">
+        <svg class="portico" viewBox="0 0 240 150">
+          <g class="portico__lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" d="M18 52 L120 12 L222 52 Z"/>
+            <path pathLength="1" d="M48 46 L120 22 L192 46"/>
+            <path pathLength="1" d="M14 52 H226 M18 60 H222 M22 66 H218"/>
+            <path pathLength="1" d="M10 136 H230 M16 130 H224 M22 124 H218"/>
+            <path pathLength="1" d="M104 124 V84 Q120 74 136 84 V124"/>
+          </g>
+          <g class="portico__cols">
+            <rect x="34" y="66" width="12" height="58"/>
+            <rect x="66" y="66" width="12" height="58"/>
+            <rect x="162" y="66" width="12" height="58"/>
+            <rect x="194" y="66" width="12" height="58"/>
+          </g>
+          <circle class="portico__oculus" cx="120" cy="38" r="5"/>
+        </svg>
+      </div>
+      <div class="door__text">
+        <p class="door__kicker" data-fr="Portfolio en trois dimensions" data-en="Portfolio in three dimensions">Portfolio en trois dimensions</p>
+        <h1 class="door__title" id="musee-title" data-fr="Le Musée" data-en="The Museum">Le Musée</h1>
+        <p class="door__lead" data-fr="Mes projets web et mobiles accrochés comme des œuvres, dans un musée à visiter à la première personne." data-en="My web and mobile projects hung like artworks, in a museum you visit in the first person.">Mes projets web et mobiles accrochés comme des œuvres, dans un musée à visiter à la première personne.</p>
+        <span class="door__cta" id="musee-cta" data-fr="Entrer dans le musée" data-en="Enter the museum">Entrer dans le musée</span>
+        <span class="door__url">musee.manech.fun</span>
+      </div>
+    </a>
+
+    <!-- Porte 2 : la galerie -->
+    <a class="door door--galerie" href="https://galerie.manech.fun/" aria-labelledby="galerie-title galerie-cta">
+      <div class="door__art hang" aria-hidden="true">
+        <img class="hang__w hang__w--1" src="img/etude-du-caravage-les-tricheurs.webp" width="420" height="315" alt="">
+        <img class="hang__w hang__w--2" src="img/portrait-de-raffaello.webp" width="297" height="420" alt="">
+        <img class="hang__w hang__w--3" src="img/peches-blanches.webp" width="420" height="245" alt="">
+        <img class="hang__w hang__w--4" src="img/pivoines-roses.webp" width="356" height="420" alt="">
+        <img class="hang__w hang__w--5" src="img/poses-d-anges-italiens.webp" width="420" height="280" alt="">
+        <img class="hang__w hang__w--6" src="img/le-mouton-et-sa-marguerite.webp" width="420" height="315" alt="">
+      </div>
+      <div class="door__text">
+        <p class="door__kicker" data-fr="Dessin et peinture" data-en="Drawing and painting">Dessin et peinture</p>
+        <h2 class="door__title" id="galerie-title" data-fr="La Galerie" data-en="The Gallery">La Galerie</h2>
+        <p class="door__lead" data-fr="Études au crayon et au fusain, natures mortes et portraits à l'huile et à l'acrylique." data-en="Pencil and charcoal studies, still lifes and portraits in oil and acrylic.">Études au crayon et au fusain, natures mortes et portraits à l'huile et à l'acrylique.</p>
+        <span class="door__cta" id="galerie-cta" data-fr="Visiter la galerie" data-en="Visit the gallery">Visiter la galerie</span>
+        <span class="door__url">galerie.manech.fun</span>
+      </div>
+    </a>
+  </main>
+
+  <noscript><p class="noscript">Musée : <a href="https://musee.manech.fun/">musee.manech.fun</a> · Galerie : <a href="https://galerie.manech.fun/">galerie.manech.fun</a></p></noscript>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* Portail manech.fun : un diptyque, deux portes. Nuancier du musée (palette.html). */
+:root {
+  --creme: #FAF5EC;
+  --creme-2: #F3EBDD;
+  --bordeaux: #6B1E2E;
+  --or: #C9A24B;
+  --encre: #2B1B17;
+  --nuit: #1E1512;
+  --sourd: #7A6A62;
+  --display: "Playfair Display", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.22, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--nuit); color: var(--creme); font: 400 1rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+
+/* Bandeau : le nom, discret, et la langue */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 3; display: flex; align-items: center; justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 40px); pointer-events: none;
+}
+.top__name {
+  margin: 0; font: italic 400 1.125rem var(--display); color: var(--or);
+  text-shadow: 0 1px 12px rgba(30, 21, 18, .5);
+}
+.top__lang {
+  pointer-events: auto; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  font: 600 .8125rem var(--body); letter-spacing: .06em; color: var(--creme); background: rgba(30, 21, 18, .55);
+  border: 1px solid rgba(201, 162, 75, .5); backdrop-filter: blur(6px);
+}
+.top__lang:hover, .top__lang:focus-visible { border-color: var(--or); color: var(--or); }
+
+/* Diptyque */
+.diptych { display: flex; min-height: 100%; min-height: 100dvh; }
+.door {
+  position: relative; flex: 1 1 0; display: grid; grid-template-rows: 1fr auto; overflow: hidden;
+  text-decoration: none; color: inherit; isolation: isolate;
+  transition: flex-grow 700ms var(--ease);
+}
+.diptych:hover .door { flex-grow: .85; }
+.diptych .door:hover, .diptych .door:focus-visible { flex-grow: 1.3; }
+.door:focus-visible { outline: 2px solid var(--or); outline-offset: -6px; }
+
+.door--musee {
+  background:
+    radial-gradient(70% 55% at 50% 38%, rgba(201, 162, 75, .16), transparent 70%),
+    radial-gradient(90% 70% at 50% 110%, rgba(107, 30, 46, .6), transparent 70%),
+    var(--nuit);
+}
+.door--galerie { background: var(--creme); color: var(--encre); }
+.door--galerie::before {           /* papier : grain très léger */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background: radial-gradient(120% 80% at 50% 0%, #FFFCF4, transparent 60%), radial-gradient(80% 60% at 50% 110%, var(--creme-2), transparent 70%);
+}
+.door + .door { box-shadow: -1px 0 0 rgba(201, 162, 75, .55); }   /* le filet d'or entre les deux volets */
+
+.door__art { display: grid; place-items: center; padding: clamp(72px, 12vh, 120px) clamp(16px, 4vw, 48px) 0; min-height: 0; }
+.door__text {
+  padding: clamp(20px, 4vh, 40px) clamp(16px, 5vw, 64px) clamp(32px, 7vh, 72px);
+  max-width: 34rem; justify-self: center; text-align: center;
+}
+.door__kicker { margin: 0 0 .5rem; font: italic 400 1rem var(--display); color: var(--or); }
+.door--galerie .door__kicker { color: var(--bordeaux); }
+.door__title { margin: 0; font: 700 clamp(2.6rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -.01em; }
+.door__lead { margin: 1rem auto 1.6rem; max-width: 30ch; font-size: 1.0625rem; color: rgba(250, 245, 236, .78); }
+.door--galerie .door__lead { color: var(--sourd); }
+.door__cta {
+  display: inline-flex; align-items: center; gap: .6em; min-height: 48px; padding: 0 26px; border-radius: 999px;
+  font: 600 1rem var(--body); color: var(--nuit); background: var(--or);
+  transition: transform 300ms var(--ease), background-color 300ms;
+}
+.door--galerie .door__cta { color: var(--creme); background: var(--bordeaux); }
+.door__cta::after { content: ""; width: .55em; height: .55em; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.door:hover .door__cta, .door:focus-visible .door__cta { transform: translateY(-2px); }
+.door__url { display: block; margin-top: .9rem; font: 400 .8125rem var(--mono); color: var(--sourd); }
+.door--musee .door__url { color: rgba(250, 245, 236, .5); }
+
+/* Le portique du musée se trace à l'ouverture, puis l'oculus respire */
+.portico { width: min(340px, 62%); height: auto; overflow: visible; }
+.portico__lines path { stroke: var(--or); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1600ms var(--ease) forwards; }
+.portico__lines path:nth-child(2) { animation-delay: 150ms; }
+.portico__lines path:nth-child(3) { animation-delay: 300ms; }
+.portico__lines path:nth-child(4) { animation-delay: 450ms; }
+.portico__lines path:nth-child(5) { animation-delay: 900ms; stroke-width: 1.1; }
+.portico__cols rect {
+  fill: rgba(201, 162, 75, .16); stroke: var(--or); stroke-width: 1;
+  transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: rise 1100ms var(--ease) 500ms forwards;
+}
+.portico__oculus { fill: var(--or); opacity: 0; animation: glow 2.4s ease-in-out 1.6s infinite alternate; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes rise { to { transform: scaleY(1); } }
+@keyframes glow { from { opacity: .35; } to { opacity: 1; } }
+.door--musee:hover .portico { transform: translateY(-6px) scale(1.03); }
+.portico { transition: transform 700ms var(--ease); }
+
+/* Accrochage de la galerie : six œuvres réelles, cadres à leur ratio */
+.hang {
+  position: relative; width: min(440px, 88%); aspect-ratio: 4 / 3; justify-self: center; align-self: center;
+  display: block; padding: 0; margin-top: clamp(72px, 12vh, 120px);
+}
+.hang__w {
+  position: absolute; height: auto; background: var(--creme-2); padding: 6px;
+  border: 6px solid #8A6A2E; box-shadow: 0 1px 0 #C9A24B inset, 0 10px 24px rgba(43, 27, 23, .22);
+  transition: transform 700ms var(--ease);
+}
+.hang__w--1 { left: 2%; top: 4%; width: 38%; }
+.hang__w--2 { left: 44%; top: 0; width: 22%; border-color: #3A241C; }
+.hang__w--3 { left: 70%; top: 8%; width: 30%; }
+.hang__w--4 { left: 2%; top: 52%; width: 24%; border-color: #3A241C; }
+.hang__w--5 { left: 30%; top: 58%; width: 36%; border-color: #3A241C; }
+.hang__w--6 { left: 70%; top: 56%; width: 30%; }
+.door--galerie:hover .hang__w--1 { transform: translate(-4px, -3px); }
+.door--galerie:hover .hang__w--3 { transform: translate(4px, -3px); }
+.door--galerie:hover .hang__w--4 { transform: translate(-4px, 3px); }
+.door--galerie:hover .hang__w--6 { transform: translate(4px, 3px); }
+
+/* Entrée en scène : les deux volets s'ouvrent une fois */
+.door { animation: open 900ms var(--ease) both; }
+.door--galerie { animation-delay: 120ms; }
+@keyframes open { from { opacity: 0; transform: translateY(10px); } }
+
+.noscript { margin: 0; padding: 16px; text-align: center; background: var(--nuit); color: var(--creme); }
+.noscript a { color: var(--or); }
+
+/* Téléphone : les deux portes l'une au-dessus de l'autre */
+@media (max-width: 760px) {
+  .diptych { flex-direction: column; }
+  .top { position: absolute; }
+  .door, .diptych:hover .door, .diptych .door:hover { flex: 1 0 auto; }
+  .door { grid-template-rows: auto auto; }
+  .door + .door { box-shadow: 0 -1px 0 rgba(201, 162, 75, .55); }
+  .door__art { padding-top: 76px; }
+  .portico { width: min(240px, 60%); }
+  .hang { margin-top: 40px; width: min(340px, 86%); }
+  .door__title { font-size: clamp(2.2rem, 11vw, 3rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door, .portico__lines path, .portico__cols rect, .portico__oculus { animation: none; }
+  .portico__lines path { stroke-dashoffset: 0; }
+  .portico__cols rect { transform: none; }
+  .portico__oculus { opacity: 1; }
+  .door, .portico, .hang__w, .door__cta { transition: none; }
+}
